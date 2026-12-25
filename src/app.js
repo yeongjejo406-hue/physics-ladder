@@ -44,7 +44,7 @@ function concept(id, q) {
   <section class="lim"><h2>이 모형이 깨지는 곳</h2><p>${inl(c.lim)}</p>${up.length ? `<div class="up">${up.map((u) => `<a class="l${u.lv}" href="#/c/${u.id}"><small>${LV[u.lv].n}</small><b>${u.t}</b><span>${inl(u.s)}</span></a>`).join('')}</div>` : ''}</section>
   <section class="tm"><h2>핵심 용어</h2><dl>${c.terms.map(([a, e, d]) => `<div><dt>${a} <small>(${e})</small></dt><dd>${inl(d)}</dd></div>`).join('')}</dl></section>
   <section class="hw"><h2>계산 방법</h2><p>${inl(c.how)}</p></section>
-  <div class="end"><button class="btn pri" id="ok" type="button" aria-pressed="${done.has(id)}"></button><button class="btn" id="lk" type="button">이 설정 링크 복사</button></div>
+  <div class="end"><button class="btn pri" id="ok" type="button" aria-pressed="${done.has(id)}"></button><button class="btn" id="lk" type="button"${window.__SINGLE ? ' hidden' : ''}>이 설정 링크 복사</button></div>
   <nav class="pn">${pv ? `<a href="#/c/${pv.id}"><small>이전</small>${pv.t}</a>` : '<span></span>'}${nx ? `<a href="#/c/${nx.id}"><small>다음</small>${nx.t}</a>` : ''}</nav></article>`;
   run = mountSim($('.lab'), c, q); window.__run = run; const ok = $('#ok'), f = () => { const y = done.has(id); ok.textContent = y ? '설명할 수 있음으로 표시됨' : '보지 않고 설명할 수 있음'; ok.setAttribute('aria-pressed', y); }; f();
   ok.onclick = () => { done.has(id) ? done.delete(id) : done.add(id); store.set('done', [...done]); f(); };
@@ -97,7 +97,7 @@ const miss = () => { main.className = ''; main.innerHTML = `<header class="ch"><
 const IDX = [...CON.map((c) => ({ h: `#/c/${c.id}`, t: c.t, s: `${LV[c.lv].n}, ${T[c.tr].t}`, k: [c.t, c.en, T[c.tr].t, ...(c.ib || [])].join(' ').toLowerCase(), w: 0 })), ...IB.flatMap((x) => x.t.flatMap((y) => [{ h: `#/ib/${y.c}`, t: `${y.c} ${y.n}`, s: 'IB 소단원', k: `${y.c} ${y.n} ${y.e}`.toLowerCase(), w: 1 }, ...y.i.map(([n]) => ({ h: `#/ib/${y.c}`, t: n.replace(/\$[^$]*\$/g, ''), s: `IB ${y.c}`, k: n.toLowerCase(), w: 3 }))])), ...TERMS.map((t) => ({ h: `#/c/${t.c.id}`, t: t.a, s: `용어, ${t.c.t}`, k: `${t.a} ${t.e}`.toLowerCase(), w: 2 }))];
 const dlg = $('#find'), search = () => { const q = $('#q').value.trim().toLowerCase(); const r = q ? IDX.filter((x) => q.split(/\s+/).every((w) => x.k.includes(w))).sort((a, b) => a.k.startsWith(q) - b.k.startsWith(q) ? (b.k.startsWith(q) - a.k.startsWith(q)) : a.w - b.w).slice(0, 40) : []; $('#hits').innerHTML = q ? r.map((x) => `<a href="${x.h}"><b>${x.t}</b><small>${x.s}</small></a>`).join('') || '<p>결과가 없다. 영어 이름이나 더 짧은 낱말로 찾아본다.</p>' : '<p>예: 관성모멘트, resonance, C.4</p>'; };
 $('#b-find').onclick = () => { dlg.showModal(); $('#q').value = ''; search(); $('#q').focus(); }; $('#q').oninput = search; $('#hits').onclick = (e) => e.target.closest('a') && dlg.close(); dlg.onclick = (e) => e.target === dlg && dlg.close();
-$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const a = $('#hits a'); if (a) { location.hash = a.getAttribute('href'); dlg.close(); } } });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const a = $('#hits a'); if (a) { nav(a.getAttribute('href')); dlg.close(); } } });
 addEventListener('keydown', (e) => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#b-find').click(); } });
 
 /* 설치와 갱신 */
@@ -106,8 +106,11 @@ addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; in
 if ('serviceWorker' in navigator && isSecureContext && !window.__SINGLE) navigator.serviceWorker.register('sw.js').then((r) => r.addEventListener('updatefound', () => { const w = r.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) toast('새 버전이 준비됨', ['새로 고침', () => { w.postMessage('skip'); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); }]); }); })).catch(() => {});
 
 /* 화면 전환 */
-function route() {
-  run?.destroy(); run = null; const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), [a, b] = path.split('/'); const q = Object.fromEntries(new URLSearchParams(qs || ''));
+function route(h = location.hash) {
+  run?.destroy(); run = null; const [path, qs] = h.replace(/^#\/?/, '').split('?'), [a, b] = path.split('/'); const q = Object.fromEntries(new URLSearchParams(qs || ''));
   if (!a) home(); else if (a === 'c') concept(b, q); else if (a === 'ib') ib(b); else if (a === 'terms') terms(); else if (a === 'about') about(); else miss(); scrollTo(0, 0);
 }
-addEventListener('hashchange', route); route();
+// 주소가 바뀌지 않는 미리보기 창에서도 화면이 넘어가도록 링크를 직접 처리한다
+const nav = (h) => { const before = location.hash; try { location.hash = h; } catch {} if (location.hash === before) route(h); };
+document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); nav(a.getAttribute('href')); });
+addEventListener('hashchange', () => route()); route();
