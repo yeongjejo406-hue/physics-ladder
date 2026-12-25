@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>물리 사다리</title>
+<meta name="description" content="중학교부터 대학원까지, 같은 물리 현상을 단계별 시뮬레이션으로 다시 배우는 웹앱">
+<meta name="theme-color" content="#eef1f4">
+<meta property="og:title" content="물리 사다리">
+<meta property="og:description" content="중학교부터 대학원까지 이어지는 물리 시뮬레이션. IB Physics A~E 단원 연결.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<script>try{var t=localStorage.getItem('pl-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<!--STYLE-->
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><a class="logo" href="#/" aria-label="물리 사다리 첫 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#000"/><path d="M5 18h14" stroke="#ff6a60" stroke-width="2"/><path d="M5 11.6h14" stroke="#35c4e0" stroke-width="2"/><path d="M5 7.9h14" stroke="#8a9dff" stroke-width="2"/><path d="M5 5.3h14" stroke="#c08cff" stroke-width="2"/></svg><span>물리 사다리</span></a><nav id="nav"></nav><div class="tools"><button id="b-find" class="ico" type="button" aria-label="개념 검색"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="b-theme" class="ico" type="button" aria-label="화면 테마 바꾸기"></button></div></header>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="find" aria-label="개념 검색"><form method="dialog"><input id="q" type="search" placeholder="개념, 용어, IB 단원 코드" autocomplete="off" enterkeyhint="search"><button class="btn" value="x">닫기</button></form><div id="hits"></div></dialog>
+<!--SCRIPT-->
+</body>
+</html>

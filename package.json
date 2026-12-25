@@ -1,0 +1,22 @@
+{
+  "name": "physics-ladder",
+  "version": "1.0.0",
+  "description": "중학교부터 대학원까지 이어지는 물리 시뮬레이션 웹앱",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/physics.test.mjs && node test/ui.test.mjs"
+  },
+  "dependencies": {
+    "@ibm/plex-sans": "^2.0.0",
+    "@ibm/plex-sans-kr": "^1.1.0",
+    "esbuild": "^0.28.2",
+    "katex": "^0.19.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.0"
+  }
+}

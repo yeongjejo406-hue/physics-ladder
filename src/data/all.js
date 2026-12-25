@@ -1,0 +1,18 @@
+import { TR } from './tracks.js';
+import t01 from '../sims/t01_mech.js';
+import t02 from '../sims/t02_rot.js';
+import t03 from '../sims/t03_grav.js';
+import t04 from '../sims/t04_wave.js';
+import t05 from '../sims/t05_opt.js';
+import t06 from '../sims/t06_fluid.js';
+import t07 from '../sims/t07_therm.js';
+import t08 from '../sims/t08_elec.js';
+import t09 from '../sims/t09_mag.js';
+import t10 from '../sims/t10_st.js';
+import t11 from '../sims/t11_qm.js';
+import t12 from '../sims/t12_nuc.js';
+import t13 from '../sims/t13_cm.js';
+const M = [t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t12, t13];
+M.forEach((a, i) => a.forEach((c) => (c.tr = TR[i].id)));
+export const CON = M.flatMap((a) => [...a].sort((x, y) => x.lv - y.lv));
+export const BY = Object.fromEntries(CON.map((c) => [c.id, c]));
