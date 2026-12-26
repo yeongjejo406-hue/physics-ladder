@@ -28,7 +28,8 @@ export function md(s) {
     else if (l.startsWith('## ')) { fp(); fl(); out.push(`<h3>${inl(l.slice(3))}</h3>`); }
     else if (/^- /.test(l)) { fp(); if (!list || list.t !== 'ul') { fl(); list = { t: 'ul', i: [] }; } list.i.push(l.slice(2)); }
     else if (/^\d+\. /.test(l)) { fp(); if (!list || list.t !== 'ol') { fl(); list = { t: 'ol', i: [] }; } list.i.push(l.replace(/^\d+\. /, '')); }
-    else if (!l) { fp(); fl(); } else { if (list) list.i[list.i.length - 1] += ' ' + l; else para.push(l); }
+    else if (l.startsWith('|')) { fp(); fl(); const T = [l]; while (L[i + 1]?.trim().startsWith('|')) T.push(L[++i].trim()); const c = T.filter((r) => !/^\|[\s:|-]+\|$/.test(r)).map((r) => r.slice(1, -1).split('|').map((q) => inl(q.trim()))); out.push(`<div class="tb"><table><thead><tr>${c[0].map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${c.slice(1).map((r) => `<tr>${r.map((q) => `<td>${q}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); }
+    else if (!l) { fp(); fl(); } else { fl(); para.push(l); }
   } fp(); fl(); return out.join('');
 }
 export const mini = (s) => esc(String(s)).replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/_(\S)/g, '<sub>$1</sub>').replace(/\^(\S)/g, '<sup>$1</sup>');
