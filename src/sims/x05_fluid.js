@@ -139,7 +139,7 @@ $$L'=\rho U\Gamma$$
   terms: [['순환', 'circulation', '닫힌 곡선을 따라 속도를 적분한 값.'], ['쿠타 조건', 'Kutta condition', '날개의 뾰족한 뒤쪽 끝에서 흐름이 매끄럽게 떨어진다는 조건.'], ['받음각', 'angle of attack', '날개의 시위와 흐름의 방향이 이루는 각.'], ['등각 사상', 'conformal map', '각도를 보존하는 복소 함수의 변환. 라플라스 방정식의 해를 해로 옮긴다.']],
   how: '흐름은 왼쪽에서 오른쪽으로 분다. 날개의 두께와 휨은 주콥스키 원의 중심 위치로 정한다. 연기는 매 순간의 정확한 속도로 옮기고, 압력 계수는 표면의 속력에서 베르누이 정리로 구한다.' },
 
-{ id: 'convection', t: '대류의 시작과 레일리 수', en: 'Rayleigh–Bénard convection', lv: 3, ib: [],
+{ id: 'convection', t: '대류의 시작과 레일리 수', en: 'Rayleigh–Bénard convection', lv: 3, ib: ['B.1'],
   s: '아래를 데운 유체층에서 온도 차이가 어느 값을 넘어야 순환이 시작되는지 찾고, 대류가 열을 얼마나 더 옮기는지 측정한다.',
   sim: { ar: [1.0, 0.54], p: { r: ['레일리 수(임계값 = 1)', '', -0.3, 1.9, 0.02, 1, { fmt: (v) => sig(10 ** v, 3) }], q: ['프란틀 수', '', -1, 1, 0.1, 0, { fmt: (v) => sig(10 ** v, 2) }] }, acts: { '흔들어 주기': (s) => { s.C = new Convect(s.C.Ra, s.C.Pr, 64, floor(Math.random() * 1e6)); s.H = []; } }, pre: [['임계값 아래', { r: -0.1, q: 0 }], ['막 시작된 대류', { r: 0.2, q: 0 }], ['강한 대류', { r: 1.7, q: 0 }]],
     init: (p) => { const C = new Convect(657.511 * 10 ** p.r, 10 ** p.q), r = new RNG(8); C.snap(); return { C, H: [], P: range(150, () => [r.u(), r.u()]), F: new Float32Array(64 * 33) }; }, on(s, p, k) { s.C.Ra = 657.511 * 10 ** p.r; s.C.Pr = 10 ** p.q; s.C.h0 = 0; },

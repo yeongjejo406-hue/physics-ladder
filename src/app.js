@@ -25,11 +25,19 @@ const hero = () => {
 };
 const tabs = (a) => `<nav class="tabs" aria-label="보기 방식">${[['', '분야별'], ['ib', 'IB 단원'], ['terms', '용어'], ['about', '안내']].map(([k, n]) => `<a href="#/${k}"${a === k ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
 function map() {
-  return `<section class="map" data-lv="${level}"><div class="mh"><span></span>${[1, 2, 3, 4].map((l) => `<span class="l${l}">${LV[l].n}</span>`).join('')}</div>${TR.map((t) => `<div class="tr"><h2>${t.t}<small>${t.en}</small></h2>${[1, 2, 3, 4].map((l) => `<ul class="c l${l}">${CON.filter((c) => c.tr === t.id && c.lv === l).map((c) => `<li><a href="#/c/${c.id}"${done.has(c.id) ? ' class="ok"' : ''}><span>${c.t}</span>${done.has(c.id) ? '<em>설명 가능</em>' : ''}</a></li>`).join('')}</ul>`).join('')}</div>`).join('')}</section>`;
+  return `<section class="map" data-lv="${level}"><div class="mh"><span></span>${[1, 2, 3, 4].map((l) => `<span class="l${l}">${LV[l].n}</span>`).join('')}</div>${TR.map((t) => `<div class="tr" id="t-${t.id}"><h2>${t.t}<small>${t.en}</small></h2>${[1, 2, 3, 4].map((l) => `<ul class="c l${l}">${CON.filter((c) => c.tr === t.id && c.lv === l).map((c) => `<li><a href="#/c/${c.id}"${done.has(c.id) ? ' class="ok"' : ''}><span>${c.t}</span>${done.has(c.id) ? '<em>설명 가능</em>' : ''}</a></li>`).join('')}</ul>`).join('')}</div>`).join('')}</section>`;
 }
 function home() {
-  document.title = '물리 사다리'; main.className = 'home'; main.innerHTML = hero() + tabs('') + `<div class="prog"><p><b>${done.size}</b> / ${CON.length}개를 보지 않고 설명할 수 있다고 표시함</p><button class="btn" id="inst" type="button" hidden>앱으로 설치</button></div>` + map(); instBtn();
+  document.title = '물리 사다리'; main.className = 'home'; main.innerHTML = hero() + tabs('') + `<div class="prog"><p><b>${done.size}</b> / ${CON.length}개를 보지 않고 설명할 수 있다고 표시함</p><span><button class="btn" id="rnd" type="button">무작위로 열기</button> <button class="btn" id="inst" type="button" hidden>앱으로 설치</button></span></div><nav class="jump" aria-label="분야로 이동">${TR.map((t) => `<button type="button" data-t="${t.id}">${t.t}</button>`).join('')}</nav>` + map(); instBtn(); jump();
+  $('#rnd').onclick = () => { const A = CON.filter((c) => (!level || c.lv === level) && !done.has(c.id)), L = A.length ? A : CON; nav('#/c/' + L[Math.floor(Math.random() * L.length)].id); };
   $$('.lb').forEach((b) => (b.onclick = () => { const l = +b.dataset.lv; level = level === l ? 0 : l; store.set('level', level); $$('.lb').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.lv === level)); $('.map').dataset.lv = level; }));
+}
+
+// 분야 이동 줄: 누르면 그 분야로 가고, 밀어 내리면 지금 보는 분야를 표시한다
+function jump() {
+  const J = $('.jump'), B = $$('.jump button'), mark = (id) => B.forEach((b) => { const on = b.dataset.t === id; b.toggleAttribute('aria-current', on); if (on && J.scrollWidth > J.clientWidth) J.scrollTo({ left: b.offsetLeft - 16 }); });
+  B.forEach((b) => (b.onclick = () => { $('#t-' + b.dataset.t).scrollIntoView({ block: 'start' }); mark(b.dataset.t); }));
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((E) => { for (const e of E) if (e.isIntersecting) mark(e.target.id.slice(2)); }, { rootMargin: '-118px 0px -78% 0px' }); $$('.tr').forEach((t) => io.observe(t)); }
 }
 
 /* 개념 화면 */
@@ -37,7 +45,7 @@ const rail = (c) => `<nav class="rail" aria-label="${T[c.tr].t} 단계">${CON.fi
 function concept(id, q) {
   const c = BY[id]; if (!c) return miss(); document.title = `${c.t} – 물리 사다리`; main.className = `con l${c.lv}`;
   const up = (c.next || [CON.find((x) => x.tr === c.tr && x.lv === c.lv + 1)?.id]).map((i) => BY[i]).filter(Boolean), L = CON, k = L.indexOf(c), pv = L[k - 1], nx = L[k + 1];
-  main.innerHTML = `${rail(c)}<header class="ch"><p>${chip(c)}<a href="#/">${T[c.tr].t}</a>${(c.ib || []).map((x) => `<a href="#/ib/${x}">IB ${x}</a>`).join('')}</p><h1>${c.t} <small>${c.en}</small></h1><p class="sm">${inl(c.s)}</p></header>
+  main.innerHTML = `${rail(c)}<header class="ch"><p>${chip(c)}<a href="#/f/${c.tr}">${T[c.tr].t}</a>${(c.ib || []).map((x) => `<a href="#/ib/${x}">IB ${x}</a>`).join('')}</p><h1>${c.t} <small>${c.en}</small></h1><p class="sm">${inl(c.s)}</p></header>
   <section class="lab" aria-label="시뮬레이션"></section>
   <article class="txt"><section class="pq"><h2>예측하고 확인하기</h2>${c.q.map(([a, b]) => `<details><summary>${inl(a)}</summary><p>${inl(b)}</p></details>`).join('')}</section>
   <section class="ex">${md(c.x)}</section>
@@ -66,10 +74,10 @@ function ib(code) {
 }
 
 /* 용어 */
-const TERMS = CON.flatMap((c) => c.terms.map(([a, e, d]) => ({ a, e, d, c }))).sort((x, y) => x.a.localeCompare(y.a, 'ko'));
+const TERMS = (() => { const M = new Map(); for (const c of CON) for (const [a, e, d] of c.terms) { if (!M.has(a)) M.set(a, { a, e, L: [] }); M.get(a).L.push({ d, c }); } for (const t of M.values()) t.L.sort((x, y) => x.c.lv - y.c.lv); return [...M.values()].sort((x, y) => x.a.localeCompare(y.a, 'ko')); })(); // 이름이 같은 용어는 한 항목으로 묶고 뜻풀이를 단계 순서로 늘어놓는다
 function terms() {
   main.className = 'terms'; document.title = '용어 – 물리 사다리'; main.innerHTML = `${tabs('terms')}<header class="ch"><h1>용어 ${TERMS.length}개</h1><p class="sm">각 용어는 그 개념이 쓰이는 시뮬레이션으로 연결된다.</p><input id="tq" type="search" placeholder="용어 거르기" aria-label="용어 거르기"></header><dl class="tl"></dl>`;
-  const f = () => { const q = $('#tq').value.trim().toLowerCase(); $('.tl').innerHTML = TERMS.filter((t) => !q || (t.a + t.e + t.d).toLowerCase().includes(q)).map((t) => `<div><dt>${t.a} <small>(${t.e})</small></dt><dd>${inl(t.d)} <a class="l${t.c.lv}" href="#/c/${t.c.id}">${t.c.t}</a></dd></div>`).join('') || '<p>해당하는 용어가 없다. 다른 표현이나 영어로 찾아본다.</p>'; }; $('#tq').oninput = f; f();
+  const f = () => { const q = $('#tq').value.trim().toLowerCase(); $('.tl').innerHTML = TERMS.filter((t) => !q || (t.a + t.e + t.L.map((x) => x.d).join(' ')).toLowerCase().includes(q)).map((t) => `<div><dt>${t.a} <small>(${t.e})</small></dt>${t.L.map(({ d, c }) => `<dd>${inl(d)} <a class="l${c.lv}" href="#/c/${c.id}">${c.t}</a></dd>`).join('')}</div>`).join('') || '<p>해당하는 용어가 없다. 다른 표현이나 영어로 찾아본다.</p>'; }; $('#tq').oninput = f; f();
 }
 
 /* 안내 */
@@ -78,7 +86,7 @@ function about() {
   $('#wipe').onclick = () => { done.clear(); store.set('done', []); toast('‘설명할 수 있음’ 표시를 모두 지움'); };
 }
 const ABOUT = `## 구성 원칙
-이 앱은 13개 분야의 대표 개념을 중학교, 고등학교, 대학교, 대학원 네 단계로 이어 놓은 것이다. 각 화면의 ‘이 모형이 깨지는 곳’이 다음 단계로 넘어가는 이유다.
+이 앱은 ${TR.length}개 분야의 대표 개념을 중학교, 고등학교, 대학교, 대학원 네 단계로 이어 놓은 것이다. 각 화면의 ‘이 모형이 깨지는 곳’이 다음 단계로 넘어가는 이유다.
 물리 개념의 개수는 정해져 있지 않으므로 이 앱이 모든 개념을 담고 있지는 않다. 단계 구분은 통상적인 학습 순서를 참고해 정한 것이며, 국가 교육과정이나 IB의 공식 분류가 아니다.
 ## 권장 사용 순서
 1. 요약만 읽고 ‘예측하고 확인하기’의 질문에 먼저 답을 정한다.
@@ -86,7 +94,7 @@ const ABOUT = `## 구성 원칙
 3. 설명을 읽고, 화면을 덮은 채 유도와 한계를 말로 설명해 본다.
 4. 설명할 수 있으면 표시한다. 표시는 이 기기에만 저장된다.
 ## 수치의 성격
-화면의 값은 모두 모형으로 계산한 것이며 실험 측정값이 아니다. 각 화면의 ‘계산 방법’에 수치 해법과 단순화한 내용을 적었다. 일부 대학원 단계 화면은 개념을 보이기 위한 현상론적 모형이며, 그 사실을 해당 화면에 밝혔다.
+화면의 값은 측정값이라고 밝힌 것(우주배경복사 봉우리, 입자의 질량과 수명 등)을 빼면 모두 모형으로 계산한 것이다. 각 화면의 ‘계산 방법’에 수치 해법과 단순화한 내용을 적었다. 일부 대학원 단계 화면은 개념을 보이기 위한 현상론적 모형이며, 그 사실을 해당 화면에 밝혔다.
 ## 오프라인과 설치
 한 번 열면 인터넷 없이도 동작한다. 안드로이드와 PC의 크롬에서는 ‘앱으로 설치’ 단추나 브라우저 메뉴의 ‘앱 설치’를, 아이폰 사파리에서는 공유 메뉴의 ‘홈 화면에 추가’를 쓴다.
 ## 사용한 공개 소프트웨어
@@ -94,7 +102,7 @@ const ABOUT = `## 구성 원칙
 const miss = () => { main.className = ''; main.innerHTML = `<header class="ch"><h1>없는 화면이다</h1><p class="sm">주소가 바뀌었을 수 있다. <a href="#/">분야별 보기</a>에서 다시 찾는다.</p></header>`; };
 
 /* 검색 */
-const IDX = [...CON.map((c) => ({ h: `#/c/${c.id}`, t: c.t, s: `${LV[c.lv].n}, ${T[c.tr].t}`, k: [c.t, c.en, T[c.tr].t, ...(c.ib || [])].join(' ').toLowerCase(), w: 0 })), ...IB.flatMap((x) => x.t.flatMap((y) => [{ h: `#/ib/${y.c}`, t: `${y.c} ${y.n}`, s: 'IB 소단원', k: `${y.c} ${y.n} ${y.e}`.toLowerCase(), w: 1 }, ...y.i.map(([n]) => ({ h: `#/ib/${y.c}`, t: n.replace(/\$[^$]*\$/g, ''), s: `IB ${y.c}`, k: n.toLowerCase(), w: 3 }))])), ...TERMS.map((t) => ({ h: `#/c/${t.c.id}`, t: t.a, s: `용어, ${t.c.t}`, k: `${t.a} ${t.e}`.toLowerCase(), w: 2 }))];
+const IDX = [...CON.map((c) => ({ h: `#/c/${c.id}`, t: c.t, s: `${LV[c.lv].n}, ${T[c.tr].t}`, k: [c.t, c.en, T[c.tr].t, ...(c.ib || [])].join(' ').toLowerCase(), w: 0 })), ...IB.flatMap((x) => x.t.flatMap((y) => [{ h: `#/ib/${y.c}`, t: `${y.c} ${y.n}`, s: 'IB 소단원', k: `${y.c} ${y.n} ${y.e}`.toLowerCase(), w: 1 }, ...y.i.map(([n]) => ({ h: `#/ib/${y.c}`, t: n.replace(/\$[^$]*\$/g, ''), s: `IB ${y.c}`, k: n.toLowerCase(), w: 3 }))])), ...TERMS.map((t) => ({ h: `#/c/${t.L[0].c.id}`, t: t.a, s: `용어, ${t.L[0].c.t}${t.L.length > 1 ? ` 외 ${t.L.length - 1}개` : ''}`, k: `${t.a} ${t.e}`.toLowerCase(), w: 2 }))];
 const dlg = $('#find'), search = () => { const q = $('#q').value.trim().toLowerCase(); const r = q ? IDX.filter((x) => q.split(/\s+/).every((w) => x.k.includes(w))).sort((a, b) => a.k.startsWith(q) - b.k.startsWith(q) ? (b.k.startsWith(q) - a.k.startsWith(q)) : a.w - b.w).slice(0, 40) : []; $('#hits').innerHTML = q ? r.map((x) => `<a href="${x.h}"><b>${x.t}</b><small>${x.s}</small></a>`).join('') || '<p>결과가 없다. 영어 이름이나 더 짧은 낱말로 찾아본다.</p>' : '<p>예: 관성모멘트, resonance, C.4</p>'; };
 $('#b-find').onclick = () => { dlg.showModal(); $('#q').value = ''; search(); $('#q').focus(); }; $('#q').oninput = search; $('#hits').onclick = (e) => e.target.closest('a') && dlg.close(); dlg.onclick = (e) => e.target === dlg && dlg.close();
 $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const a = $('#hits a'); if (a) { nav(a.getAttribute('href')); dlg.close(); } } });
@@ -106,11 +114,12 @@ addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; in
 if ('serviceWorker' in navigator && isSecureContext && !window.__SINGLE) navigator.serviceWorker.register('sw.js').then((r) => r.addEventListener('updatefound', () => { const w = r.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) toast('새 버전이 준비됨', ['새로 고침', () => { w.postMessage('skip'); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); }]); }); })).catch(() => {});
 
 /* 화면 전환 */
+let homeY = 0, atHome = false;
 function route(h = location.hash) {
-  run?.destroy(); run = null; const [path, qs] = h.replace(/^#\/?/, '').split('?'), [a, b] = path.split('/'); const q = Object.fromEntries(new URLSearchParams(qs || ''));
-  if (!a) home(); else if (a === 'c') concept(b, q); else if (a === 'ib') ib(b); else if (a === 'terms') terms(); else if (a === 'about') about(); else miss(); scrollTo(0, 0);
+  if (atHome) homeY = scrollY; run?.destroy(); run = null; const [path, qs] = h.replace(/^#\/?/, '').split('?'), [a, b] = path.split('/'); const q = Object.fromEntries(new URLSearchParams(qs || ''));
+  if (!a || a === 'f') home(); else if (a === 'c') concept(b, q); else if (a === 'ib') ib(b); else if (a === 'terms') terms(); else if (a === 'about') about(); else miss(); atHome = !a || a === 'f'; scrollTo(0, !a ? homeY : 0); if (a === 'f') $('#t-' + b)?.scrollIntoView({ block: 'start' });
 }
 // 주소가 바뀌지 않는 미리보기 창에서도 화면이 넘어가도록 링크를 직접 처리한다
 const nav = (h) => { const before = location.hash; try { location.hash = h; } catch {} if (location.hash === before) route(h); };
-document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); nav(a.getAttribute('href')); });
+document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (a.classList.contains('logo')) { homeY = 0; if (atHome) scrollTo(0, 0); atHome = false; } nav(a.getAttribute('href')); });
 addEventListener('hashchange', () => route()); route();
