@@ -5,7 +5,7 @@ const R = String.raw, RGB = (k) => TH.rgb[k] || [128, 128, 128], sq = (A) => { c
 export default [
 { id: 'turing', t: '반응–확산과 튜링 무늬', en: 'Turing patterns', lv: 4, ib: [],
   s: '섞는 과정인 확산이 오히려 고른 상태를 불안정하게 만들어 점과 줄무늬를 낳는 조건을 찾고, 무늬의 간격을 선형 이론과 비교한다.',
-  sim: { ar: [1.36, 0.58], p: { D: ['확산의 비 D_활성/D_억제', '', 0.12, 0.7, 0.01, 0.3], c: ['대칭을 깨는 항 r₂', '', 0, 1.2, 0.05, 0] }, hint: '무늬 위를 문질러 흔적을 낸다.', acts: { '고른 상태에서 다시': (s, p) => { s.T = new Turing(p.D, p.c, 128, floor(Math.random() * 1e6)); s.k = 0; } }, pre: [['줄무늬', { D: 0.3, c: 0 }], ['점무늬', { D: 0.3, c: 1 }], ['무늬가 생기지 않는 확산비', { D: 0.6, c: 0 }]],
+  sim: { ar: [1.36, 0.58], p: { D: ['확산의 비 D_{활성}/D_{억제}', '', 0.12, 0.7, 0.01, 0.3], c: ['대칭을 깨는 항 r₂', '', 0, 1.2, 0.05, 0] }, hint: '무늬 위를 문질러 흔적을 낸다.', acts: { '고른 상태에서 다시': (s, p) => { s.T = new Turing(p.D, p.c, 128, floor(Math.random() * 1e6)); s.k = 0; } }, pre: [['줄무늬', { D: 0.3, c: 0 }], ['점무늬', { D: 0.3, c: 1 }], ['무늬가 생기지 않는 확산비', { D: 0.6, c: 0 }]],
     init: (p) => ({ T: new Turing(p.D, p.c), k: 0, n: 0, F: new Float32Array(128 * 128) }), on(s, p) { s.T.set(p.D); s.T.r2 = p.c; }, step(s, p, dt) { const n = max(1, round(dt * 330)); for (let i = 0; i < n; i++) s.T.step(0.1); if (++s.n % 30 === 0) s.k = s.T.spec(); },
     draw(g, s, p) {
       const [A, B] = g.nar ? g.rows(g.R, [0.64, 0.36], 14) : g.cols(g.R, [0.52, 0.48], 28), r = sq(A), u = s.T.u; let m = 0.3; for (let i = 0; i < u.length; i += 7) m = max(m, abs(u[i])); g.field(u, 128, 128, r, { map: 'seq', lo: -m, hi: m }); g.re(r.x, r.y, r.w, r.h, null, 'line', 1); s.r = r; let a = 0; for (const v of u) a += v * v; s.amp = sqrt(a / u.length);
