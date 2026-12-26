@@ -121,7 +121,7 @@ $$i\hbar\frac{\partial\psi}{\partial t}=\left[-\frac{\hbar^2}{2m}\frac{\partial^
 $E$가 정해진 정상 상태에서는 $-\dfrac{\hbar^2}{2m}\psi''+V\psi=E\psi$이다.
 ## 장벽 투과의 유도
 장벽 밖에서 $k=\sqrt{2mE}/\hbar$, 안에서 $\kappa=\sqrt{2m(V_0-E)}/\hbar$이다. 경계에서 $\psi$와 $\psi'$이 연속이라는 조건 네 개를 풀면
-$$T=\left[1+\frac{V_0^2\sinh^2\kappa a}{4E(V_0-E)}\right]^{-1}\approx\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a}\quad(\kappa a\gg1)$$
+$$\begin{aligned}T&=\left[1+\frac{V_0^2\sinh^2\kappa a}{4E(V_0-E)}\right]^{-1}\\&\approx\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a}\quad(\kappa a\gg1)\end{aligned}$$
 이다. 천천히 변하는 퍼텐셜에서는 $T\sim\exp\left(-\frac2\hbar\int\sqrt{2m(V-E)}\,dx\right)$로 확장된다(WKB 근사).
 ## 확률의 보존
 $|\psi|^2$의 전체 적분은 변하지 않는다. 연속 방정식 $\partial_t|\psi|^2+\partial_xj=0$에서 $j=\frac{\hbar}{m}\mathrm{Im}(\psi^*\psi')$이다.
@@ -165,7 +165,7 @@ $$E_n=-\frac{13.6\ \text{eV}}{n^2},\qquad n=1,2,\dots;\quad l=0,\dots,n-1;\quad 
 장갑 한 켤레를 나누어 상자에 넣고 멀리 보낸 뒤 열면 결과가 상관되지만 신비롭지 않다. 처음부터 정해져 있었기 때문이다. 벨은 이런 ‘미리 정해진 값’으로 만들 수 있는 상관에 한계가 있음을 보였고, 실험은 그 한계를 넘는다.
 ## CHSH 부등식의 유도
 국소 실재론에서는 결과가 $A(a,\lambda),B(b,\lambda)=\pm1$로, 공통 원인 $\lambda$와 자기 쪽 설정만으로 정해진다. 각 $\lambda$에 대해
-$$A(a)\left[B(b)-B(b')\right]+A(a')\left[B(b)+B(b')\right]=\pm2$$
+$$\begin{aligned}&A(a)\left[B(b)-B(b')\right]\\&+A(a')\left[B(b)+B(b')\right]=\pm2\end{aligned}$$
 이다. 두 괄호 중 하나는 0, 다른 하나는 ±2이기 때문이다. $\lambda$에 대해 평균하면 $|S|\le2$이다.
 ## 양자역학의 예측
 단일항 상태 $|\Psi^-\rangle=\frac{1}{\sqrt2}\left(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle\right)$에서

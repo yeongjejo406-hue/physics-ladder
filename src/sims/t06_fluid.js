@@ -120,7 +120,7 @@ $$Re=\frac{\rho UD}{\eta}$$
 운동방정식에는 우연이 없다. 처음 상태를 정확히 알면 미래도 정해진다. 그러나 실제로는 유한한 정밀도로만 알 수 있고, 그 작은 오차가 매 순간 일정한 비율로 커진다.
 ## 방정식
 길이와 질량이 1인 경우 라그랑지언은
-$$L=\dot\theta_1^2+\tfrac12\dot\theta_2^2+\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)+g(2\cos\theta_1+\cos\theta_2)$$
+$$\begin{aligned}L=&\ \dot\theta_1^2+\tfrac12\dot\theta_2^2+\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)\\&+g(2\cos\theta_1+\cos\theta_2)\end{aligned}$$
 이다. 오일러–라그랑주 방정식 두 개는 $\cos(\theta_1-\theta_2)$로 얽힌 비선형 연립방정식이며 초등함수로 된 일반해가 없다.
 ## 리아푸노프 지수
 $$|\delta(t)|\approx|\delta_0|\,e^{\lambda t},\qquad t_\text{예측}\approx\frac1\lambda\ln\frac{\Delta}{\delta_0}$$

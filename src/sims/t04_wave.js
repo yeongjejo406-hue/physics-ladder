@@ -88,7 +88,7 @@ $$E=\tfrac12m\omega^2x_0^2=\tfrac12mv^2+\tfrac12m\omega^2x^2\;\Rightarrow\; v=\p
 줄을 따라간 파동이 끝에서 반사해 돌아온다. 왕복 시간이 흔드는 주기와 맞으면 매번 같은 박자로 더해져 진폭이 커진다.
 ## 정상파
 진폭이 같고 방향이 반대인 두 파동을 더하면
-$$A\sin(kx-\omega t)+A\sin(kx+\omega t)=2A\sin kx\,\cos\omega t$$
+$$\begin{aligned}&A\sin(kx-\omega t)+A\sin(kx+\omega t)\\&=2A\sin kx\,\cos\omega t\end{aligned}$$
 이다. 위치와 시간이 분리되어 마디($\sin kx=0$)는 항상 멈춰 있고, 이웃한 마디 사이는 모두 같은 위상으로 움직인다. 에너지는 평균적으로 이동하지 않는다.
 ## 경계 조건
 - 양끝이 마디(현) 또는 양끝이 배(열린 관): $L=\dfrac{n\lambda}{2}$, $f_n=\dfrac{nv}{2L}$

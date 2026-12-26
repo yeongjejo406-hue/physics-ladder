@@ -95,7 +95,7 @@ $L_4,L_5$ 둘레에서 선형화하면 특성방정식 $\lambda^4+\lambda^2+\fra
 일반상대론에서 중력은 힘이 아니라 시공간의 굽은 정도다. 자유 낙하하는 입자와 빛은 굽은 시공간에서 가장 곧은 길, 측지선을 따라간다.
 ## 계량
 $G=c=1$에서 구대칭 진공해는
-$$ds^2=-\left(1-\frac{2M}{r}\right)dt^2+\left(1-\frac{2M}{r}\right)^{-1}dr^2+r^2d\Omega^2$$
+$$\begin{aligned}ds^2=&-\left(1-\frac{2M}{r}\right)dt^2\\&+\left(1-\frac{2M}{r}\right)^{-1}dr^2+r^2d\Omega^2\end{aligned}$$
 이다. 시간 이동과 회전 대칭(킬링 벡터)에서 보존량 $E,L$이 나온다.
 ## 궤도 방정식
 $u=1/r$로 두고 $E,L$을 대입해 미분하면

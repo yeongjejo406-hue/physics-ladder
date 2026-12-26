@@ -77,7 +77,7 @@ $$F_{hkl}=\sum_jf_je^{2\pi i(hx_j+ky_j+lz_j)}$$
 $$m\ddot u_n=C(v_n+v_{n-1}-2u_n)$$
 $$M\ddot v_n=C(u_{n+1}+u_n-2v_n)$$
 이다. $u_n=ue^{i(kna-\omega t)}$, $v_n=ve^{i(kna-\omega t)}$를 넣으면
-$$\omega^2=C\left(\frac1m+\frac1M\right)\pm C\sqrt{\left(\frac1m+\frac1M\right)^2-\frac{4\sin^2(ka/2)}{mM}}$$
+$$\omega^2=\frac C\mu\pm C\sqrt{\frac1{\mu^2}-\frac{4\sin^2(ka/2)}{mM}},\quad \frac1\mu=\frac1m+\frac1M$$
 가 된다.
 ## 두 가지
 - 음향 가지($-$): 파장이 길면 이웃한 원자가 함께 움직이고 $\omega=ck$다. 우리가 듣는 소리가 여기에 속한다.
@@ -106,7 +106,7 @@ $$\omega^2=C\left(\frac1m+\frac1M\right)\pm C\sqrt{\left(\frac1m+\frac1M\right)^
 물이 반쯤 찬 접시는 기울이면 물이 쏠리지만, 뚜껑까지 가득 찬 병은 기울여도 아무 일이 없다. 전자가 운동량 공간을 어디까지 채웠는지가 금속과 절연체를 가른다.
 ## 띠와 채움
 정사각 격자에서 이웃과 대각선 이웃으로 건너뛰는 전자의 에너지는
-$$E(\boldsymbol k)=-2t(\cos k_xa+\cos k_ya)-4t'\cos k_xa\cos k_ya$$
+$$\begin{aligned}E(\boldsymbol k)=&-2t(\cos k_xa+\cos k_ya)\\&-4t'\cos k_xa\cos k_ya\end{aligned}$$
 이다. 배타 원리에 따라 낮은 에너지부터 두 개씩 채우면 $E(\boldsymbol k)=E_F$인 경계가 생긴다. 이것이 페르미 면이다. 금속의 성질은 이 경계 근처의 전자가 거의 다 정한다.
 ## 모양의 변화
 전자가 적으면 $\Gamma$를 둘러싼 원이다. 채워 갈수록 모서리가 부풀어 $X$점에 닿고, 그 뒤로는 $M$을 둘러싼 빈자리의 섬으로 바뀐다. 이때는 양전하를 띤 정공이 움직이는 것으로 보는 편이 간단하고 홀 효과의 부호도 반대가 된다.

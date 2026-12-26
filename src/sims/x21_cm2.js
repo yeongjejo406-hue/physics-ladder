@@ -44,8 +44,8 @@ export default [
 욕조의 물이 빠질 때 생기는 소용돌이는 가운데가 비어 있다. 초전도체 속의 전류도 소용돌이를 만들고, 그 빈 가운데로 자기장이 지나간다.
 ## 질서 변수
 초전도 전자쌍 전체를 복소수 함수 $\psi=|\psi|e^{i\theta}$ 하나로 나타낸다. $|\psi|^2$은 초전도 전자의 밀도, $\theta$는 모두가 공유하는 위상이다. 자유 에너지는
-$$F=\int\left[-\alpha|\psi|^2+\frac\beta2|\psi|^4+\frac1{2m^*}\left|\left(-i\hbar\nabla-2e\boldsymbol A\right)\psi\right|^2\right]d^3r$$
-이다. $\alpha\propto T_c-T$이므로 $T_c$ 아래에서는 $\psi\ne0$이 유리하다. [[higgs|대칭 깨짐]]의 원형이 되는 이론이다.
+$$F=\int\left[-\alpha|\psi|^2+\frac\beta2|\psi|^4+\frac{|\boldsymbol D\psi|^2}{2m^*}\right]d^3r$$
+이고 $\boldsymbol D=-i\hbar\nabla-2e\boldsymbol A$이다. $\alpha\propto T_c-T$이므로 $T_c$ 아래에서는 $\psi\ne0$이 유리하다. [[higgs|대칭 깨짐]]의 원형이 되는 이론이다.
 ## 선속의 양자화
 소용돌이에서 멀리 떨어진 곳에서는 전류가 없으므로 $\hbar\nabla\theta=2e\boldsymbol A$이다. 한 바퀴 돌며 적분하면 $\theta$는 $2\pi$의 정수배만 변할 수 있으므로
 $$\Phi=\oint\boldsymbol A\cdot d\boldsymbol l=n\frac h{2e}=n\Phi_0$$

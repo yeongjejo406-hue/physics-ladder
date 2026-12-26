@@ -168,7 +168,7 @@ $$\ell_A=\frac{\pi D}{r_s}\approx302$$
 
 ## 계산 방법
 파수마다 광자, 중성미자, 바리온, 암흑 물질, 퍼텐셜의 연립 방정식을 적분하고, 시선을 따라
-$$\Theta_\ell(k)=\int d\eta\left[g(\Theta_0+\Psi)j_\ell+gv_bj_\ell'+e^{-\tau}(\dot\Phi+\dot\Psi)j_\ell\right]$$
+$$\begin{aligned}\Theta_\ell(k)=\int d\eta\,\big[&g(\Theta_0+\Psi)j_\ell+gv_bj_\ell'\\&+e^{-\tau}(\dot\Phi+\dot\Psi)j_\ell\big]\end{aligned}$$
 를 더한다. $g$는 마지막으로 산란할 확률이다. 이를 모든 파수에 대해 합하면 $C_\ell$이 된다.`,
   lim: '허블 상수 67.4 km/s/Mpc, 처음 요동의 크기, 재이온화의 깊이는 고정했다. 수소만의 재결합, 편광의 어림 처리, 중력 렌즈의 생략 때문에 완전한 계산과 조금 다르다. 표준 모형에서 플랑크 위성의 봉우리와 비교하면 위치는 2%, 높이는 5% 안에서 맞는다. 휘어진 공간에서는 거리만 바꾸는 근사를 썼다. 지도는 스펙트럼으로 만든 모의 하늘이며 실제 관측 사진이 아니다.', next: ['friedmann', 'structure-formation', 'blackbody'],
   terms: [['우주배경복사', 'cosmic microwave background', '우주가 약 38만 살일 때 풀려나 지금 2.725 K로 보이는 빛.'], ['재결합', 'recombination', '전자와 양성자가 결합해 중성 수소가 되고 빛이 자유로워진 사건.'], ['소리 지평선', 'sound horizon', '재결합까지 소리가 갈 수 있었던 거리.'], ['다중극', 'multipole', '하늘의 무늬를 각크기별로 나눌 때 쓰는 번호.'], ['적분 작스–볼페 효과', 'integrated Sachs–Wolfe effect', '빛이 지나는 동안 중력 퍼텐셜이 변해 생기는 온도 변화.']],

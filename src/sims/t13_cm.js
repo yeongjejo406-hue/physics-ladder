@@ -66,7 +66,7 @@ $$I=I_0\left(e^{eV/k_BT}-1\right)$$
 같은 진자 둘을 용수철로 이으면 진동수가 둘로 갈라지고, 백 개를 이으면 백 개로 갈라진다. 같은 원자 $N$개를 가까이 놓으면 한 준위가 $N$개로 갈라져 띠가 된다.
 ## 강결합 모형
 원자 $n$에 있는 상태를 $|n\rangle$, 이웃으로 옮겨 갈 진폭을 $-t$라 하면
-$$\hat H=\sum_n\varepsilon_0|n\rangle\langle n|-t\sum_n\left(|n\rangle\langle n+1|+|n+1\rangle\langle n|\right)$$
+$$\begin{aligned}\hat H=&\sum_n\varepsilon_0|n\rangle\langle n|\\&-t\sum_n\left(|n\rangle\langle n+1|+|n+1\rangle\langle n|\right)\end{aligned}$$
 이다. $\psi_n=e^{ikna}$를 넣으면
 $$E(k)=\varepsilon_0-2t\cos ka$$
 를 얻는다. 띠의 폭은 $4t$이고, $t$는 파동함수의 겹침이라 간격에 따라 지수적으로 줄어든다.
@@ -99,7 +99,7 @@ $$E_\pm(k)=\pm\sqrt{v^2+w^2+2vw\cos k}$$
 $v=w$에서만 띠틈이 닫힌다.
 ## 감김 수
 카이랄 대칭 $\sigma_zH\sigma_z=-H$가 $d_z=0$을 강제해 $\vec d(k)$가 평면에 놓인다. $k$가 브릴루앙 영역을 한 바퀴 돌 때 원점을 감는 횟수는
-$$\nu=\frac{1}{2\pi}\int_{-\pi}^{\pi}dk\,\frac{d}{dk}\arg(d_x+id_y)=\begin{cases}1&(w>v)\\0&(w<v)\end{cases}$$
+$$\begin{aligned}\nu&=\frac{1}{2\pi}\int_{-\pi}^{\pi}dk\,\frac{d}{dk}\arg(d_x+id_y)\\&=\begin{cases}1&(w>v)\\0&(w<v)\end{cases}\end{aligned}$$
 이다. 이 값에 $\pi$를 곱한 것이 띠의 베리 위상(자크 위상)이다.
 ## 가장자리 상태의 유도
 $E=0$인 상태를 A 자리에만 두면 $v\psi_{A,n}+w\psi_{A,n+1}=0$이므로
