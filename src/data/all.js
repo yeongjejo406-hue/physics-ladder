@@ -25,9 +25,12 @@ import x10 from '../sims/x10_elec.js';
 import x11 from '../sims/x11_elec2.js';
 import x12 from '../sims/x12_mag.js';
 import x13 from '../sims/x13_mag2.js';
+import x14 from '../sims/x14_st.js';
+import x15 from '../sims/x15_co.js';
+import x16 from '../sims/x16_co2.js';
 // 파일별 기본 분야. 개념 객체에 tr을 적으면 그 분야로 옮긴다.
 const M = [['mech', t01], ['rot', t02], ['grav', t03], ['wave', t04], ['opt', t05], ['fluid', t06], ['therm', t07], ['elec', t08], ['mag', t09], ['st', t10], ['qm', t11], ['nuc', t12], ['cm', t13],
-  ['mech', x01], ['grav', x02], ['wave', x03], ['opt', x04], ['fluid', x05], ['cx', x06], ['cx', x07], ['therm', x08], ['therm', x09], ['elec', x10], ['elec', x11], ['mag', x12], ['mag', x13]];
+  ['mech', x01], ['grav', x02], ['wave', x03], ['opt', x04], ['fluid', x05], ['cx', x06], ['cx', x07], ['therm', x08], ['therm', x09], ['elec', x10], ['elec', x11], ['mag', x12], ['mag', x13], ['st', x14], ['co', x15], ['co', x16]];
 const MOVE = { 'double-pendulum': 'cx', 'hr-diagram': 'co', friedmann: 'co' };
 const ALL = M.flatMap(([k, a]) => a.map((c) => { c.tr = MOVE[c.id] || c.tr || k; return c; }));
 export const CON = TR.flatMap((t) => ALL.filter((c) => c.tr === t.id).sort((x, y) => x.lv - y.lv));
